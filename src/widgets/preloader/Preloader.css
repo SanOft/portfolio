@@ -1,0 +1,65 @@
+/** @format */
+
+/* S letter - fills from bottom to top */
+.s-rect-clip {
+  animation: fillBottomToTop 1s 0.5s forwards;
+}
+
+@keyframes fillBottomToTop {
+  from {
+    y: 1024px;
+  }
+  to {
+    y: 0px;
+  }
+}
+
+/* J letter - fills from top to bottom */
+.j-rect-clip {
+  animation: fillTopToBottom 1s 0.5s forwards;
+}
+
+@keyframes fillTopToBottom {
+  from {
+    height: 0px;
+  }
+  to {
+    height: 10240px;
+  }
+}
+
+/* Circle - fills clockwise (rotating wedge) */
+.circle-wedge {
+  transform-origin: 5120px 5120px;
+  animation: rotateClockwise 1s 0.5s forwards;
+  transform: rotate(-90deg);
+}
+
+@keyframes rotateClockwise {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+/* Decorative dots - fade in after main animation */
+.dots-group {
+  opacity: 0;
+  animation: fadeIn 0.3s 1.5s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Logo container */
+.logo-container {
+  position: relative;
+}

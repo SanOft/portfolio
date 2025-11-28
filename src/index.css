@@ -1,0 +1,148 @@
+/** @format */
+
+@import 'tailwindcss';
+
+/* Performance optimizations */
+@layer base {
+  * {
+    font-display: swap; /* Prevent FOIT (Flash of Invisible Text) */
+  }
+
+  /* GPU acceleration hints for motion elements */
+  [class*='motion-'],
+  [class*='animate-'] {
+    will-change: transform;
+    transform: translateZ(0); /* Force GPU layer */
+  }
+
+  /* Remove will-change after animation completes to free resources */
+  @media (prefers-reduced-motion: no-preference) {
+    [class*='motion-']:not(:hover):not(:focus),
+    [class*='animate-']:not(:hover):not(:focus) {
+      will-change: auto;
+    }
+  }
+}
+
+/* Screen reader only utility - hidden until focused */
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .sr-only:focus {
+    position: fixed;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* Smooth scroll behavior for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global focus indicators for keyboard navigation */
+/* Remove default outline for mouse users, keep for keyboard */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Add custom focus indicator for keyboard users */
+*:focus-visible {
+  outline: 2px solid #00bd95;
+  outline-offset: 2px;
+}
+
+/* Buttons and links get rounded outline */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #00bd95;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Input elements keep their ring style */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Optimize animations for better performance on all devices */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hint GPU acceleration for transforms */
+  [class*='motion-'],
+  [class*='animate-'] {
+    will-change: transform;
+  }
+}
+
+/* Reduce motion for users who prefer it (accessibility + performance) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Reduce animation complexity on mobile */
+  [class*='motion-'],
+  [class*='animate-'] {
+    animation-duration: 0.2s; /* Faster animations on mobile */
+  }
+
+  /* Prevent scroll jank */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Remove tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Print styles for resume */
+@media print {
+  body {
+    background: white !important;
+  }
+
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    background: white !important;
+    color: black !important;
+  }
+
+  * {
+    color: black !important;
+    background: white !important;
+    border-color: #ccc !important;
+  }
+}

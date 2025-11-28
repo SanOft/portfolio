@@ -1,0 +1,11 @@
+# robots.txt for Sanjar Juraev Portfolio
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://sanjar-jurayev-portfolio.vercel.app/sitemap.xml
+
+# Crawl-delay for politeness (optional)
+Crawl-delay: 1
